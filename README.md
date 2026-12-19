@@ -51,6 +51,12 @@ boox-family-dashboard/
 
 ## 빌드 (GitHub Actions)
 
+> **안내**: 이 저장소를 처음 올린 Pickle GitHub 연동 토큰에는 workflow 파일 쓰기(`workflows`) 권한이 없어
+> `.github/workflows/build-apk.yml` 을 자동으로 푸시하지 못했습니다. 동일한 워크플로우 파일을
+> [`docs/github-workflows/build-apk.yml`](docs/github-workflows/build-apk.yml) 에 복사해 두었으니,
+> GitHub 웹에서 `Add file → Create new file` 로 경로 `.github/workflows/build-apk.yml` 을 만들고
+> 이 파일 내용을 그대로 붙여 넣어 커밋하면 됩니다. (한 번만 하면 이후에는 자동 빌드됩니다.)
+
 `main` 브랜치에 푸시하거나 Actions 탭에서 `Build Debug APK`를 수동 실행(`workflow_dispatch`)하면
 `ubuntu-latest`에서 아래 순서로 실행됩니다.
 
@@ -63,6 +69,18 @@ boox-family-dashboard/
 
 빌드가 끝나면 Actions 실행 화면의 Artifacts에서 APK를 내려받아 Boox Poke 3에 설치합니다.
 (Gradle wrapper 파일은 포함하지 않았고, 워크플로우가 설치하는 Gradle 8.5를 사용합니다.)
+
+### 로컬 빌드로 검증한 결과 (2026-12-19)
+
+같은 도구 버전(JDK 17 Temurin 17.0.21.1, Gradle 8.5, Android SDK Platform 34 / Build-Tools 34.0.0)으로
+`gradle assembleDebug` 를 실행해 **BUILD SUCCESSFUL** 을 확인했습니다.
+결과물 `app/build/outputs/apk/debug/app-debug.apk` (24,914 bytes)은
+- package `com.baegdusan.booxfamilydashboard`, versionCode 1 / versionName 1.0.0
+- minSdk 26, targetSdk 34, application-label `봉담 가족 대시보드`
+- 권한 `INTERNET`, `ACCESS_NETWORK_STATE`, `usesCleartextTraffic=false`, `screenOrientation=portrait`
+- `assets/index.html` 포함(원본과 동일), v2 스킴 서명 검증 통과
+
+다운로드용 APK는 `downloads/boox-family-dashboard.apk` 에도 저장되어 있습니다.
 
 ## Boox Poke 3 설치 메모
 
